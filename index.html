@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SAKAJATI FC — Official App</title>
+
+    <!-- Identitas & Tema PWA -->
+    <meta name="theme-color" content="#165032" />
+    <meta name="description" content="Aplikasi resmi SAKAJATI FC — Laskar Pancalodra, Desa Jatimalang." />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Dukungan iOS / iPhone -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SAKAJATI FC" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+
+    <!-- Tailwind CSS & React via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-[#0b0f0c] text-white antialiased">
+    <div id="root"></div>
+
+    <!-- File aplikasi utama SAKAJATI FC -->
+    <script type="text/babel" src="/app.jsx"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch((err) => {
+            console.error("SW registration failed:", err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
